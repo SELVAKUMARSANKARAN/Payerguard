@@ -1,310 +1,107 @@
-\# PayerGuard – Healthcare Fraud Detection System
-
-
-
-\## 1. Project Overview
-
-
-
-PayerGuard is a machine learning-based healthcare fraud detection project designed to identify potentially fraudulent insurance claims and suspicious provider patterns.
-
-
-
-The project combines unsupervised learning, supervised machine learning, model evaluation, and explainable AI to support healthcare insurance fraud investigation.
-
-
-
-\*\*Objective:\*\* Build an end-to-end fraud detection pipeline that identifies suspicious claims, evaluates model performance, and explains why a claim is flagged.
-
-
-
-\## 2. Technologies Used
-
-
-
-\- Python
-
-\- Pandas and NumPy
-
-\- Scikit-learn
-
-\- XGBoost
-
-\- Matplotlib and Seaborn
-
-\- SHAP
-
-\- Joblib
-
-
-
-\## 3. Project Workflow
-
-
-
-\### Step 1 – Data Loading
-
-\- Load healthcare claims and related datasets.
-
-\- Understand the dataset structure and available variables.
-
-\- Perform initial data checks.
-
-
-
-\### Step 2 – Exploratory Data Analysis (EDA)
-
-\- Analyze claim distributions and patterns.
-
-\- Examine fraud and non-fraud distributions.
-
-\- Identify missing values and unusual patterns.
-
-\- Visualize important variables.
-
-
-
-\### Step 3 – Feature Engineering
-
-\- Create useful features for fraud detection.
-
-\- Transform relevant variables into model-ready features.
-
-\- Identify potentially important fraud indicators.
-
-
-
-\### Step 4 – Data Preparation
-
-\- Prepare features and target variables.
-
-\- Split data into training, validation, and test datasets.
-
-\- Prepare data for machine learning.
-
-
-
-\### Step 5 – Provider Clustering Using K-Means
-
-\- Apply K-Means clustering to identify provider behavior patterns.
-
-\- Evaluate cluster quality using the Elbow Method and Silhouette Score.
-
-\- Analyze fraud concentration across provider clusters.
-
-
-
-\*\*Important:\*\* A high-fraud cluster is an investigation lead, not proof of fraud.
-
-
-
-\### Step 6 – Fraud Detection Using XGBoost
-
-\- Train an XGBoost classification model.
-
-\- Evaluate model performance.
-
-\- Analyze confusion matrix, ROC curve, and Precision-Recall curve.
-
-\- Tune the classification threshold using validation data.
-
-
-
-\### Step 7 – Final Test Evaluation
-
-\- Evaluate the selected model on the held-out test dataset.
-
-\- Generate fraud probabilities and predictions.
-
-\- Assess final model performance on unseen data.
-
-
-
-\### Step 8 – Explainable AI Using SHAP
-
-\- Apply SHAP to explain model predictions.
-
-\- Identify important features influencing fraud predictions.
-
-\- Generate global feature importance and summary plots.
-
-\- Explain individual claim predictions.
-
-
-
-\## 4. Model Outputs
-
-
-
-The project generates outputs including:
-
-
-
-\- Trained XGBoost fraud detection model.
-
-\- K-Means clustering model.
-
-\- Provider cluster assignments.
-
-\- Validation and test predictions.
-
-\- Confusion matrix and ROC visualizations.
-
-\- Precision-Recall curve.
-
-\- SHAP feature importance and explanation plots.
-
-
-
-\## 5. Project Structure
-
-
+# PayerGuard – Healthcare Fraud Detection System
+
+PayerGuard is an end-to-end machine-learning project that explores healthcare insurance claim fraud detection. It combines synthetic data generation, exploratory analysis, fair-price estimation, provider-level dimensionality reduction, clustering, supervised classification, test evaluation, and explainable AI.
+
+> **Important:** This project uses synthetic claims data. A model prediction or a provider cluster is a risk signal for investigation, not proof of fraud.
+
+## Project workflow: Steps 1–8
+
+| Step | Focus | Main file |
+|---|---|---|
+| 1 | Generate synthetic healthcare providers and claims, including planted fraud patterns | [src/generate_data.py](src/generate_data.py) |
+| 2 | Exploratory data analysis and train/validation/test data preparation | [notebooks/01_eda_and_split.ipynb](notebooks/01_eda_and_split.ipynb) |
+| 3 | Linear Regression to estimate expected/fair claim amounts and calculate the overbilling gap | [src/step3_linear_regression.py](src/step3_linear_regression.py) |
+| 4 | Provider-level feature profiling and PCA to reduce billing-behaviour features to principal components | [src/step4_pca.py](src/step4_pca.py) |
+| 5 | K-Means clustering of provider profiles; evaluate cluster quality and inspect fraud concentration | [src/step5_kmeans.py](src/step5_kmeans.py) |
+| 6 | XGBoost fraud classification and validation-based threshold tuning | [src/step6_xgboost.py](src/step6_xgboost.py) · [threshold tuning](src/step6_1_threshold_tuning.py) |
+| 7 | Final evaluation on the held-out test dataset | [src/step7_test_evaluation.py](src/step7_test_evaluation.py) |
+| 8 | SHAP global and individual prediction explanations | [src/step8_shap_explainability.py](src/step8_shap_explainability.py) |
+
+## Technologies
+
+- Python, Pandas, NumPy
+- Scikit-learn
+- XGBoost
+- Matplotlib and Seaborn
+- SHAP
+- Joblib
+- Jupyter Notebook
+
+## Repository structure
 
 ```text
-
-PayerGuard/
-
-│
-
-├── data/
-
-│   ├── kmeans\_scores.csv
-
-│   ├── provider\_clusters.csv
-
-│   ├── step6\_validation\_predictions.csv
-
-│   └── step7\_test\_predictions.csv
-
-│
-
-├── models/
-
-│   ├── kmeans.joblib
-
-│   └── xgboost\_fraud\_model.joblib
-
-│
-
-├── reports/
-
-│   ├── step5\_elbow.png
-
-│   ├── step5\_silhouette.png
-
-│   ├── step5\_provider\_clusters.png
-
-│   ├── step6\_confusion\_matrix.png
-
-│   ├── step6\_roc\_curve.png
-
-│   ├── step6\_precision\_recall\_curve.png
-
-│   ├── step8\_shap\_feature\_importance.png
-
-│   ├── step8\_shap\_summary.png
-
-│   └── step8\_shap\_individual\_claim.png
-
-│
-
-└── src/
-
-&#x20;   ├── step5\_kmeans.py
-
-&#x20;   ├── step6\_xgboost.py
-
-&#x20;   ├── step6\_1\_threshold\_tuning.py
-
-&#x20;   ├── step7\_test\_evaluation.py
-
-&#x20;   └── step8\_shap\_explainability.py
-
+Payerguard/
+├── data/                 # Generated claims, provider profiles and predictions
+├── models/               # Saved regression, PCA, clustering and classification models
+├── notebooks/
+│   └── 01_eda_and_split.ipynb
+├── reports/              # Evaluation charts and SHAP visualizations
+├── src/
+│   ├── generate_data.py
+│   ├── step3_linear_regression.py
+│   ├── step4_pca.py
+│   ├── step5_kmeans.py
+│   ├── step6_xgboost.py
+│   ├── step6_1_threshold_tuning.py
+│   ├── step7_test_evaluation.py
+│   └── step8_shap_explainability.py
+├── check_setup.py
+├── requirements.txt
+└── README.md
 ```
 
+## Key outputs
 
+Depending on the pipeline step, generated artifacts include:
 
-\*Steps 1–4 scripts and additional project files should also be included in the repository.\*
+- Synthetic claims and provider data.
+- A Linear Regression model and calculated overbilling-gap feature.
+- Scaled provider profiles and PCA components.
+- K-Means provider clusters and clustering evaluation results.
+- A trained XGBoost model and validation/test predictions.
+- Confusion matrix, ROC and Precision–Recall plots.
+- SHAP feature-importance, summary and individual-claim explanations.
 
+## Setup
 
-
-\## 6. How to Run
-
-
-
-Clone the repository:
-
-
+Clone the repository and enter the project directory:
 
 ```bash
-
 git clone https://github.com/SELVAKUMARSANKARAN/Payerguard.git
-
 cd Payerguard
-
 ```
 
-
-
-Create a virtual environment:
-
-
-
-```bash
-
-python -m venv .venv
-
-```
-
-
-
-Activate it on Windows:
-
-
+Create and activate a virtual environment on Windows:
 
 ```powershell
-
-.venv\\Scripts\\Activate.ps1
-
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
-
-
-Install dependencies:
-
-
+Install the project dependencies:
 
 ```bash
-
-pip install pandas numpy scikit-learn xgboost matplotlib seaborn shap joblib
-
+pip install -r requirements.txt
 ```
 
+## Run the pipeline
 
+Run the scripts/notebook in the intended order. Step 2 is a Jupyter notebook; open it with Jupyter after installing the requirements.
 
-Run the project scripts in the correct pipeline order, starting with Step 1.
+```powershell
+python src/generate_data.py
+```
 
+Then run `notebooks/01_eda_and_split.ipynb`, followed by the Step 3–8 scripts in order. Some steps depend on data and model artifacts produced by earlier steps, so run each stage before the next.
 
+## Evaluation and responsible interpretation
 
-\## 7. Important Considerations
+- Keep the held-out test dataset separate from training and threshold selection.
+- Review precision, recall, F1-score, ROC-AUC and the confusion matrix together; no single metric tells the whole story.
+- A high-fraud provider cluster is an investigation lead, not a definitive finding.
+- SHAP explains how model features contribute to a prediction; it does not establish intent or prove fraud.
+- Protect healthcare information. Do not publish real patient, member, provider, or claim data in this repository.
 
+## Project objective
 
-
-\- Fraud predictions are risk indicators, not definitive proof of fraud.
-
-\- Model performance should be assessed using appropriate evaluation metrics.
-
-\- The test dataset must remain separate from model training and threshold tuning.
-
-\- Explainability helps investigators understand the factors behind predictions.
-
-\- Healthcare data must be protected and handled responsibly.
-
-
-
-\## 8. Project Goal
-
-
-
-PayerGuard demonstrates an end-to-end machine learning approach to healthcare insurance
-
+PayerGuard demonstrates a reproducible machine-learning workflow for identifying potentially suspicious healthcare claims and provider billing patterns, evaluating predictive performance, and explaining model outputs.
