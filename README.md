@@ -94,6 +94,28 @@ python src/generate_data.py
 
 Then run `notebooks/01_eda_and_split.ipynb`, followed by the Step 3–8 scripts in order. Some steps depend on data and model artifacts produced by earlier steps, so run each stage before the next.
 
+## Step 7 – Held-out test results
+
+The XGBoost model was evaluated on **4,000 held-out test claims** using the selected classification threshold of **0.70**. The test set was not used for model training or threshold tuning.
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 94.80% |
+| Fraud precision | 44.04% |
+| Fraud recall | 45.95% |
+| Fraud F1-score | 44.97% |
+| ROC-AUC | 86.68% |
+| PR-AUC (average precision) | 49.69% |
+
+Confusion matrix (actual rows: Not Fraud, Fraud; predicted columns: Not Fraud, Fraud):
+
+| | Predicted Not Fraud | Predicted Fraud |
+|---|---:|---:|
+| Actual Not Fraud | 3,707 | 108 |
+| Actual Fraud | 100 | 85 |
+
+These results show why accuracy should not be considered alone on an imbalanced fraud dataset. At this threshold, the model detected 85 of 185 fraud claims and incorrectly flagged 108 non-fraud claims. These are synthetic-data test results, not evidence of real-world fraud-detection performance.
+
 ## Evaluation and responsible interpretation
 
 - Keep the held-out test dataset separate from training and threshold selection.
