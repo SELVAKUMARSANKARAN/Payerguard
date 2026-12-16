@@ -1,0 +1,34 @@
+{
+  "threshold": 0.7,
+  "validation_rows": 4000,
+  "validation_fraud_rate_percent": 4.625,
+  "accuracy": 0.9485,
+  "precision": 0.4478,
+  "recall": 0.4865,
+  "f1_score": 0.4663,
+  "roc_auc": 0.8626,
+  "average_precision_pr_auc": 0.5202,
+  "true_negatives": 3704,
+  "false_positives": 111,
+  "false_negatives": 95,
+  "true_positives": 90,
+  "features": [
+    "specialty",
+    "member_age",
+    "place_of_service",
+    "em_level",
+    "num_procedures",
+    "units",
+    "diagnosis_count",
+    "modifier_59",
+    "distance_km",
+    "days_since_last_visit",
+    "is_weekend",
+    "billed_amount"
+  ],
+  "excluded_columns": [
+    "claim_id",
+    "provider_id",
+    "is_fraud"
+  ]
+}

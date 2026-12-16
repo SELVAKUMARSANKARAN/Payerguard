@@ -1,0 +1,2 @@
+claim_id,actual_is_fraud,fraud_probability,predicted_is_fraud,threshold
+C000905,0,0.7981,1,0.7
